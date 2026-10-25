@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Reveal from "./Reveal";
 import DemoForm from "./DemoForm";
 import { Logo } from "./Logo";
@@ -61,10 +62,12 @@ export function Footer() {
           <p className="mt-2 text-sm text-slate-quiet">School fees, simplified.</p>
         </div>
         <div className="-mx-2 flex flex-wrap text-sm text-slate">
-          <a href="#how-it-works" className="px-2 py-3 hover:text-ink">How it works</a>
-          <a href="#features" className="px-2 py-3 hover:text-ink">Features</a>
-          <a href="#faq" className="px-2 py-3 hover:text-ink">FAQ</a>
-          <a href="#about" className="px-2 py-3 hover:text-ink">About</a>
+          {/* "/#..." rather than "#...", so they also work from /privacy. */}
+          <Link href="/#how-it-works" className="px-2 py-3 hover:text-ink">How it works</Link>
+          <Link href="/#features" className="px-2 py-3 hover:text-ink">Features</Link>
+          <Link href="/#faq" className="px-2 py-3 hover:text-ink">FAQ</Link>
+          <Link href="/#about" className="px-2 py-3 hover:text-ink">About</Link>
+          <Link href="/privacy" className="px-2 py-3 hover:text-ink">Privacy</Link>
           <a href={APP_LOGIN_URL} className="px-2 py-3 hover:text-ink">Log in</a>
         </div>
         <p className="text-sm text-slate-quiet">&copy; {new Date().getFullYear()} SmartPay</p>
