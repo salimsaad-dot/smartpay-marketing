@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import { Problem, HowItWorks, PaymentOptions, Features, Trust, Faq } from "@/components/Sections";
+import { Problem, HowItWorks, PaymentOptions, Features, Feeding, Trust, Faq } from "@/components/Sections";
 import { Contact, Footer } from "@/components/Contact";
 import Founder from "@/components/Founder";
 
@@ -14,6 +14,7 @@ export default function Home() {
         <HowItWorks />
         <PaymentOptions />
         <Features />
+        <Feeding />
         <Trust />
         <Founder />
         <Faq />

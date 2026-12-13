@@ -7,7 +7,11 @@ import {
 // Every claim on this page maps to a shipped SmartPay feature (see
 // smartpay/DESIGN.md Build Progress). Left out on purpose because SmartPay
 // doesn't do them: payment receipts by SMS, multiple staff accounts per
-// school (each school has one admin login), and in-app parent accounts.
+// school (each school has one admin login; the feeding add-on's gate
+// collector login is the only other one), in-app parent accounts, and any
+// SMS to parents about feeding (deliberately never sent). The feeding
+// add-on's price stays off the page on purpose: prices are agreed per
+// school, like the main subscription.
 
 function SectionHeading({ eyebrow, title, intro, center = true }) {
   return (
@@ -178,6 +182,45 @@ export function Features() {
   );
 }
 
+const FEEDING = [
+  { title: "A login for the gate", copy: "The person who collects feeding money gets their own simple login on their phone. They tick who paid and see nothing about school fees.", Icon: PhoneIcon },
+  { title: "A balance for every child", copy: "Set the daily amount once. Each school day it comes off every child's balance by itself, and parents can pay for days or weeks ahead.", Icon: WalletIcon },
+  { title: "Absent means not charged", copy: "Children marked absent aren't charged that day, and weekends and holidays cost nothing. Some children can eat free or pay half, with the reason recorded.", Icon: CalendarIcon },
+  { title: "Cash checked every evening", copy: "When the collector hands in the day's cash, SmartPay shows what they recorded beside what they handed in, any shortfall, and which children they marked absent.", Icon: CheckCircleIcon },
+  { title: "Who owes, at a glance", copy: "One list of every child behind on feeding money, with those owing a week or more marked, plus reports by day, class and collector.", Icon: AlertIcon },
+];
+
+export function Feeding() {
+  return (
+    <section id="feeding" className="border-t border-border py-20 sm:py-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+        <SectionHeading
+          eyebrow="Optional add-on"
+          title="Daily feeding money, counted properly."
+          intro="Feeding money changes hands every morning, in cash, at the gate. SmartPay's feeding add-on keeps a balance for every child and checks the cash each evening."
+        />
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {FEEDING.map(({ title, copy, Icon }, i) => (
+            <Reveal key={title} delay={(i % 3) * 70} className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow)]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-green-wash text-green">
+                <Icon className="h-5 w-5" />
+              </span>
+              <h3 className="mt-4 font-display text-lg font-semibold text-ink">{title}</h3>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-slate">{copy}</p>
+            </Reveal>
+          ))}
+          <Reveal delay={140} className="flex flex-col justify-center rounded-2xl border border-dashed border-green-bright/50 bg-green-wash p-6">
+            <p className="font-display text-lg font-semibold text-ink">Add it when you need it</p>
+            <p className="mt-1.5 text-[15px] leading-relaxed text-slate">
+              Feeding is an optional add-on for a small extra fee per term. Ask us about it when you book your demo.
+            </p>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const TRUST = [
   { title: "Payments by Paystack", copy: "Online payments go through Paystack's checkout. SmartPay never sees or stores card or wallet details.", Icon: LockIcon },
   { title: "Your school's data stays yours", copy: "Every school's records are kept separate, and the separation is tested on every change so one school can never see another's.", Icon: ShieldIcon },
@@ -226,7 +269,11 @@ const FAQS = [
   },
   {
     q: "How much does SmartPay cost?",
-    a: "Pricing depends on your school's size and how many reminders you send. Book a demo or message us on WhatsApp and we'll give you a clear price.",
+    a: "Pricing depends on your school's size and how many reminders you send. Book a demo or message us on WhatsApp and we'll give you a clear price. The feeding add-on is optional, for a small extra fee per term.",
+  },
+  {
+    q: "Can SmartPay handle our daily feeding money too?",
+    a: "Yes, with the optional feeding add-on. The person at the gate gets their own login to record who paid, every child has a running balance, absent children aren't charged, and each evening you see the cash handed in beside what was recorded.",
   },
   {
     q: "We already have our students in a spreadsheet. Do we retype them?",

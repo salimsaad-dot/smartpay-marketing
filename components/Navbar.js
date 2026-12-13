@@ -9,6 +9,7 @@ import { APP_LOGIN_URL } from "@/lib/site";
 const LINKS = [
   { href: "#how-it-works", label: "How it works" },
   { href: "#features", label: "Features" },
+  { href: "#feeding", label: "Feeding" },
   { href: "#faq", label: "FAQ" },
   { href: "#about", label: "About" },
 ];
